@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Planner</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #f6f0ff;
+    color: #2d2d2d;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #6b4eff;
+    font-weight: 500;
+}
+
+section {
+    padding: 90px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.hero {
+    text-align: center;
+}
+
+h1 {
+    font-size: 36px;
+    color: #6b4eff;
+}
+
+input {
+    padding: 12px;
+    margin: 5px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 12px;
+    background: #bca7ff;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #9d85ff;
+}
+
+.result {
+    margin-top: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 10px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #fff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="#home">Головна</a>
+<a href="#planner">Планувальник</a>
+<a href="#routes">Маршрути</a>
+<a href="#checklist">Чек-лист</a>
+</nav>
+</header>
+
+<section id="home" class="hero">
+<h1>Плануй подорож ✈️</h1>
+<p>Стильно. Просто. Бюджетно.</p>
+</section>
+
+<section id="planner">
+<h2>Планувальник</h2>
+
+<input type="number" id="budget" placeholder="Бюджет (€)">
+<input type="text" id="country" placeholder="Країна">
+<input type="text" id="from" placeholder="Звідки">
+
+<br>
+<button onclick="generateTrip()">Створити</button>
+<button onclick="randomTrip()">Здивуй мене</button>
+
+<div class="result" id="result"></div>
+</section>
+
+<section id="routes">
+<h2>Маршрути</h2>
+<div class="card">Париж — 200€</div>
+<div class="card">Краків — 120€</div>
+<div class="card">Карпати — бюджетно</div>
+</section>
+
+<section id="checklist">
+<h2>Чек-лист</h2>
+<ul>
+<li>Паспорт</li>
+<li>Гроші</li>
+<li>Квитки</li>
+</ul>
+</section>
+
+<footer>
+<p>© Хмарук Крістіна 2026, k.khmaruk_frhtb_9_22_b_d@knute.edu.ua</p>
+</footer>
+
+<script>
+function generateTrip() {
+    let budget = document.getElementById("budget").value;
+    let country = document.getElementById("country").value;
+    let from = document.getElementById("from").value;
+
+    if (!budget || !country || !from) {
+        alert("Заповни всі поля");
+        return;
+    }
+
+    let housing = budget * 0.4;
+    let food = budget * 0.3;
+    let transport = budget * 0.2;
+    let fun = budget * 0.1;
+
+    document.getElementById("result").innerHTML = `
+    <h3>${from} → ${country}</h3>
+    <p>Житло: €${housing}</p>
+    <p>Їжа: €${food}</p>
+    <p>Транспорт: €${transport}</p>
+    <p>Розваги: €${fun}</p>
+    `;
+}
+
+function randomTrip() {
+    let places = ["Італія","Франція","Іспанія"];
+    document.getElementById("country").value = places[Math.floor(Math.random()*places.length)];
+}
+</script>
+
+</body>
+</html>
